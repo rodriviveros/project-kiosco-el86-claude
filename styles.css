@@ -1,0 +1,480 @@
+/* =====================================================================
+   MAXIKIOSCO EL 86 — styles.css (versión Bootstrap + paleta oscura)
+
+   La paleta de colores y los fondos están tomados del diseño alternativo:
+   fondo azul oscuro (#0D1B3E), degradados radiales de color, patrón de
+   puntos y borde amarillo. Bootstrap sigue manejando grilla, navbar y
+   cards; este archivo solo cubre la identidad visual.
+   ===================================================================== */
+
+/* ===================== VARIABLES DE MARCA =====================
+   CAMBIO: Se reemplazó la paleta roja por la paleta oscura del diseño
+   alternativo. Las variables nuevas son --azul-oscuro, --amarillo, etc.
+   Se mantiene --rojo para acentos puntuales (precio, botón carrito). */
+:root {
+    --rojo:          #E81C2A;   /* Acento rojo: precios, botón carrito */
+    --rojo-oscuro:   #c8001f;
+    --amarillo:      #FFD600;   /* Color principal de acento: títulos, bordes */
+    --azul-oscuro:   #0D1B3E;   /* Fondo base de toda la página */
+    --azul-medio:    #1a2a5e;   /* Variante más clara del fondo */
+    --rosa:          #FF6B9D;   /* Acento decorativo */
+    --blanco:        #FFFFFF;
+    --blanco-suave:  rgba(255, 255, 255, 0.75);
+    --texto-muted:   rgba(255, 255, 255, 0.55);
+    --font-heading:  "Barlow Condensed", sans-serif;
+    --font-body:     "Barlow", sans-serif;
+}
+
+/* ===================== BASE ===================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* CAMBIO: El body ahora usa el azul oscuro como fondo global.
+   Antes era #f8f8f8 (blanco grisáceo). Todo el sitio queda en modo oscuro. */
+body {
+    font-family: var(--font-body);
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    overflow-x: hidden;
+}
+
+/* ===================== NAVBAR =====================
+   CAMBIO: Fondo semitransparente con blur (efecto glass), igual al header
+   del diseño alternativo. Antes era un rojo sólido. El borde inferior
+   amarillo es la firma visual del negocio en esa versión. */
+#mainNavbar {
+    /* rgba con opacidad para el efecto "vidrio esmerilado" */
+    background: rgba(13, 27, 62, 0.93) !important;
+    /* backdrop-filter aplica el desenfoque al contenido detrás de la navbar */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Compatibilidad con Safari */
+    border-bottom: 3px solid var(--amarillo); /* Línea amarilla de firma */
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+
+#nav-logo {
+    height: 55px;
+    width: auto;
+    /* CAMBIO: Sombra dorada debajo del logo, igual al diseño alternativo */
+    filter: drop-shadow(0 2px 8px rgba(255, 214, 0, 0.4));
+}
+
+/* Links de la navbar en blanco */
+#mainNavbar .nav-link {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--blanco) !important;
+    padding: 7px 12px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+/* CAMBIO: Hover en amarillo con texto azul oscuro (igual al diseño alternativo) */
+#mainNavbar .nav-link:hover {
+    background-color: var(--amarillo);
+    color: var(--azul-oscuro) !important;
+}
+
+/* Botón PROMOS destacado en rojo */
+#mainNavbar .nav-promo {
+    background-color: var(--rojo);
+    color: var(--blanco) !important;
+    border-radius: 20px;
+    padding: 7px 16px;
+}
+#mainNavbar .nav-promo:hover {
+    background-color: var(--amarillo);
+    color: var(--azul-oscuro) !important;
+}
+
+/* Botón hamburger: ícono blanco */
+#mainNavbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+#mainNavbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Menú colapsado en mobile: mismo fondo azul oscuro */
+#mainNavbar .navbar-collapse {
+    background: rgba(13, 27, 62, 0.97);
+    padding: 10px 0;
+}
+
+/* ===================== SECCIÓN HERO =====================
+   CAMBIO PRINCIPAL: Se reemplazó el degradado rojo animado por el fondo
+   del diseño alternativo: degradados radiales de colores superpuestos
+   sobre el azul oscuro, más el patrón de puntos con ::before.
+   El efecto resultante es una atmósfera vibrante y profunda. */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-bottom: 80px; /* Espacio para la ola SVG */
+
+    /* CAMBIO: Degradados radiales de colores superpuestos tomados del
+       diseño alternativo. Cada radial agrega un "halo" de color diferente
+       sobre el fondo azul, creando profundidad y vibración visual. */
+    background:
+        radial-gradient(ellipse at 15% 50%,  rgba(232, 28,  42,  0.30) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%,  rgba(255, 214,  0,  0.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 85%,  rgba(255, 107, 157, 0.20) 0%, transparent 50%),
+        radial-gradient(ellipse at  5% 90%,  rgba(  0, 200,  83, 0.14) 0%, transparent 45%),
+        linear-gradient(135deg, #0D1B3E 0%, #1a2a5e 45%, #0D1B3E 100%);
+}
+
+/* CAMBIO: Patrón de puntos sutiles sobre el hero, tomado del diseño
+   alternativo. Se logra con un radial-gradient repetido cada 32px. */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Todo el contenido del hero por encima del patrón de puntos */
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Texto pequeño encima del título */
+.hero-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    /* CAMBIO: Color amarillo para el eyebrow, igual al badge del diseño alternativo */
+    color: var(--amarillo);
+    margin-bottom: 12px;
+    animation: fadeInUp 0.6s ease both;
+}
+
+/* Título principal */
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--blanco);
+    margin-bottom: 20px;
+    /* CAMBIO: Sombra de texto para darle profundidad sobre el fondo oscuro */
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    animation: fadeInUp 0.7s ease 0.1s both;
+}
+
+/* Palabra destacada en amarillo, igual al "86" del diseño alternativo */
+.hero-highlight {
+    color: var(--amarillo);
+    display: block;
+    /* CAMBIO: Sombra doble: primera capa roja, segunda capa oscura.
+       Mismo tratamiento que el .title-86 del diseño alternativo. */
+    text-shadow:
+        4px 4px 0 var(--rojo),
+        8px 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Subtítulo */
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    /* CAMBIO: Texto en blanco semitransparente sobre fondo oscuro */
+    color: var(--blanco-suave);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.7s ease 0.2s both;
+}
+.hero-subtitle strong {
+    color: var(--blanco);
+}
+
+/* Contenedor de botones CTA */
+.hero .d-flex {
+    animation: fadeInUp 0.7s ease 0.3s both;
+}
+
+/* Botón primario: rojo sólido (tomado de .btn-primary del diseño alternativo) */
+.btn-hero-primary {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    /* CAMBIO: Antes era blanco, ahora rojo con sombra roja igual al diseño alternativo */
+    background: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    box-shadow: 0 5px 20px rgba(232, 28, 42, 0.50);
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+}
+.btn-hero-primary:hover {
+    background: var(--rojo-oscuro);
+    color: var(--blanco);
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 28px rgba(232, 28, 42, 0.65);
+}
+
+/* Botón secundario: contorno amarillo (tomado de .btn-secondary del diseño alternativo) */
+.btn-hero-secondary {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    /* CAMBIO: Antes era contorno blanco, ahora contorno amarillo */
+    background: transparent;
+    color: var(--amarillo);
+    border: 2.5px solid var(--amarillo);
+    box-shadow: 0 3px 12px rgba(255, 214, 0, 0.20);
+    transition: background 0.18s, color 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+.btn-hero-secondary:hover {
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 24px rgba(255, 214, 0, 0.45);
+}
+
+/* Logo decorativo del hero (visible solo en desktop) */
+.hero-image-logo {
+    width: clamp(160px, 18vw, 260px);
+    filter: drop-shadow(0 10px 40px rgba(255, 214, 0, 0.25));
+    animation: fadeInRight 0.8s ease 0.2s both;
+}
+
+/* Ola SVG de transición entre el hero y la sección de productos.
+   CAMBIO: El fill ahora es el azul oscuro para que empalme con el nuevo fondo. */
+.hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 1;
+}
+.hero-wave svg {
+    display: block;
+    width: 100%;
+    height: 55px;
+}
+
+/* ===================== SECCIÓN PRODUCTOS =====================
+   CAMBIO: Fondo azul oscuro con degradados radiales más sutiles que el hero,
+   para dar continuidad visual sin competir con las tarjetas. */
+#productos {
+    background:
+        radial-gradient(ellipse at 90% 10%, rgba(255, 214,  0,  0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, rgba(232,  28, 42,  0.07) 0%, transparent 50%),
+        var(--azul-oscuro);
+}
+
+/* Título de sección */
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    /* CAMBIO: Título en amarillo sobre fondo oscuro */
+    color: var(--amarillo) !important;
+}
+/* Línea decorativa debajo del título */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--amarillo);
+    border-radius: 2px;
+}
+
+/* Tarjetas de producto
+   CAMBIO: Fondo azul medio oscuro con borde sutil para distinguirse
+   del fondo de sección. El hover genera un brillo amarillo dorado. */
+.product-card {
+    background-color: var(--azul-medio);
+    border: 1px solid rgba(255, 214, 0, 0.12); /* Borde amarillo muy sutil */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    /* CAMBIO: Sombra dorada en hover, coherente con la paleta amarilla */
+    box-shadow: 0 10px 32px rgba(255, 214, 0, 0.22);
+    border-color: rgba(255, 214, 0, 0.45);
+}
+
+/* Imagen del producto */
+.product-img {
+    height: 200px;
+    object-fit: contain;
+    /* CAMBIO: Fondo blanco para que las imágenes de productos (con fondo blanco)
+       no se vean flotando sobre el azul */
+    background-color: #fff;
+    padding: 16px;
+}
+
+/* Nombre del producto */
+.product-name {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    /* CAMBIO: Blanco sobre fondo oscuro */
+    color: var(--blanco);
+    line-height: 1.3;
+}
+
+/* Precio */
+.product-price {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    /* CAMBIO: Amarillo para el precio, más legible sobre oscuro que el rojo */
+    color: var(--amarillo);
+    margin-bottom: 4px;
+}
+
+/* Fecha del precio */
+.product-date {
+    font-size: 0.75rem;
+    color: var(--texto-muted);
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* Botón Añadir al carrito */
+.btn-add {
+    background-color: var(--rojo);
+    color: var(--blanco);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 0 0 12px 12px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.3px;
+}
+.btn-add:hover {
+    background-color: var(--rojo-oscuro);
+    color: var(--blanco);
+    box-shadow: 0 -2px 12px rgba(232, 28, 42, 0.4);
+}
+.btn-add:active {
+    background-color: #8c0802;
+    color: var(--blanco);
+}
+
+/* ===================== SECCIÓN CONTACTO =====================
+   CAMBIO: Mismo degradado radial del hero pero más oscuro y centrado,
+   para coherencia visual sin repetir el hero exactamente. */
+.contacto-section {
+    background:
+        radial-gradient(ellipse at 50% 0%,   rgba(255, 214,  0,  0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(232,  28, 42,  0.12) 0%, transparent 60%),
+        var(--azul-oscuro);
+    border-top: 3px solid var(--amarillo); /* Borde amarillo de firma */
+}
+
+.contacto-section .section-title {
+    color: var(--amarillo) !important;
+}
+
+.contacto-item {
+    font-size: 1.1rem;
+    color: var(--blanco-suave);
+}
+
+.contacto-link {
+    color: var(--amarillo);
+    font-weight: 600;
+    text-decoration: none;
+}
+.contacto-link:hover {
+    text-decoration: underline;
+    color: var(--amarillo);
+}
+
+/* ===================== FOOTER =====================
+   CAMBIO: Negro puro para que contraste con el azul oscuro
+   y sirva de cierre visual definitivo de la página. */
+.site-footer {
+    background-color: #080e1f;
+    border-top: 2px solid rgba(255, 214, 0, 0.2); /* Borde amarillo sutil */
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    transition: color 0.2s;
+}
+.footer-link:hover {
+    /* CAMBIO: Hover en amarillo, coherente con la paleta */
+    color: var(--amarillo);
+}
+
+.footer-social-link {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 1.5rem;
+    transition: color 0.2s, transform 0.2s;
+    display: inline-block;
+}
+.footer-social-link:hover {
+    color: var(--amarillo);
+    transform: scale(1.2);
+}
+
+.footer-copy {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.28);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 16px;
+    margin-top: 8px;
+}
+
+/* ===================== ANIMACIONES DE ENTRADA ===================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===================== RESPONSIVE =====================
+   Bootstrap ya maneja la mayor parte; estos son solo retoques finos. */
+@media (max-width: 576px) {
+    .product-img      { height: 150px; }
+    .product-name     { font-size: 0.9rem; }
+    .product-price    { font-size: 1.2rem; }
+    .btn-add          { font-size: 0.82rem; padding: 9px 6px; }
+    .hero             { min-height: 65vh; }
+}
