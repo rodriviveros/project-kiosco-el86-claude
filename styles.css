@@ -319,6 +319,23 @@ body {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30);
     overflow: hidden;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    /* CAMBIO: cursor pointer para indicar que toda la card es clickeable
+       (ahora que al tocarla se abre el modal de detalle con SweetAlert2) */
+    cursor: pointer;
+}
+
+/* CAMBIO: el botón "Añadir al carrito" sigue siendo un botón normal, no
+   queremos que el cursor pointer de la card lo pise ni genere confusión
+   visual al pasar de la card al botón */
+.product-card .btn-add {
+    cursor: pointer;
+}
+
+/* CAMBIO: foco visible en las cards al navegar con teclado (Tab + Enter),
+   ya que ahora son accesibles vía tabindex="0" desde script.js */
+.product-card:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 2px;
 }
 .product-card:hover {
     transform: translateY(-6px);

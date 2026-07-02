@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "nombre": "Heineken Retornable 1LT",
+    "precio": 5000,
+    "fecha": "2026-05-12",
+    "imagen": "img/cerveza-heineken-1-lt.jpg",
+    "alt": "Cerveza Heineken 1 litro retornable",
+    "descripcion": "Cerveza rubia lager premium, botella retornable de 1 litro. Ideal para compartir bien fría."
+  },
+  {
+    "id": 2,
+    "nombre": "Quilmes Rubia Retornable 1LT",
+    "precio": 3500,
+    "fecha": "2026-05-12",
+    "imagen": "img/cerveza-quilmes-1-lt-argentina.jpg",
+    "alt": "Cerveza Quilmes Rubia 1 litro retornable",
+    "descripcion": "La cerveza más elegida de Argentina. Botella retornable de 1 litro, sabor clásico rubio."
+  },
+  {
+    "id": 3,
+    "nombre": "Coca Cola Descartable 2.25LT",
+    "precio": 4500,
+    "fecha": "2026-05-12",
+    "imagen": "img/coca-cola-2-25-lt.jpg",
+    "alt": "Coca Cola descartable 2.25 litros",
+    "descripcion": "Gaseosa Coca-Cola sabor original en botella descartable de 2.25 litros."
+  },
+  {
+    "id": 4,
+    "nombre": "Pepsi Cola 2LT",
+    "precio": 3800,
+    "fecha": "2026-05-12",
+    "imagen": "img/pepsi-cola-2-lt.jpg",
+    "alt": "Pepsi Cola 2 litros",
+    "descripcion": "Gaseosa Pepsi Cola en botella descartable de 2 litros."
+  },
+  {
+    "id": 5,
+    "nombre": "Manaos Cola 1.5LT",
+    "precio": 1500,
+    "fecha": "2026-05-12",
+    "imagen": "img/manaos-cola-1-5-lt.png",
+    "alt": "Manaos Cola 1.5 litros",
+    "descripcion": "Gaseosa sabor cola Manaos, botella descartable de 1.5 litros. La opción más económica."
+  },
+  {
+    "id": 6,
+    "nombre": "Soda Manaos 2LT",
+    "precio": 1300,
+    "fecha": "2026-05-12",
+    "imagen": "img/soda-manaos-2l.jpg",
+    "alt": "Soda Manaos 2 litros",
+    "descripcion": "Soda Manaos muy bajo sodio, sifón de 2 litros. Ideal para acompañar cualquier comida."
+  },
+  {
+    "id": 7,
+    "nombre": "Monster Energy Guaraná 473ML",
+    "precio": 3200,
+    "fecha": "2026-05-12",
+    "imagen": "img/monster-energy-guarana.jpg",
+    "alt": "Monster Energy Guaraná 473ml",
+    "descripcion": "Bebida energizante Monster sabor guaraná, lata de 473ml. Con taurina y cafeína."
+  },
+  {
+    "id": 8,
+    "nombre": "Monster Mango Loco 473ML",
+    "precio": 3200,
+    "fecha": "2026-05-12",
+    "imagen": "img/monster-mango-loco.jpg",
+    "alt": "Monster Energy Mango Loco 473ml",
+    "descripcion": "Bebida energizante Monster sabor mango loco, lata de 473ml. Frescura tropical con energía."
+  }
+]
